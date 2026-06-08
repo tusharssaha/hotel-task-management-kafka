@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit from Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.hotelops</groupId>
+    <artifactId>stream-engine</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>manager</module>
+        <module>housekeeping</module>
+        <module>electrical</module>
+        <!-- add more modules here -->
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
+        <lombok.version>1.18.38</lombok.version>
+    </properties>
+
+    <!-- 🔹 Shared dependency versions -->
+    <!--	<dependencyManagement>-->
+    <!--		<dependencies>-->
+    <!--			<dependency>-->
+    <!--				<groupId>org.projectlombok</groupId>-->
+    <!--				<artifactId>lombok</artifactId>-->
+    <!--				<version>${lombok.version}</version>-->
+    <!--			</dependency>-->
+    <!--		</dependencies>-->
+    <!--	</dependencyManagement>-->
+
+    <!-- 🔹 Shared dependencies for ALL children -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 🔹 Shared plugins -->
+    <build>
+        <!-- Remove pluginManagement wrapper entirely, use plugins directly -->
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+                <configuration>
+                    <source>25</source>
+                    <target>25</target>
+                    <release>25</release>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+    <!--	<build>-->
+    <!--		<pluginManagement>-->
+    <!--			<plugins>-->
+    <!--				&lt;!&ndash; Spring Boot plugin &ndash;&gt;-->
+    <!--				<plugin>-->
+    <!--					<groupId>org.springframework.boot</groupId>-->
+    <!--					<artifactId>spring-boot-maven-plugin</artifactId>-->
+    <!--				</plugin>-->
+
+    <!--				&lt;!&ndash; Compiler plugin (Java 17) &ndash;&gt;-->
+    <!--				<plugin>-->
+    <!--					<groupId>org.apache.maven.plugins</groupId>-->
+    <!--					<artifactId>maven-compiler-plugin</artifactId>-->
+    <!--					<version>3.13.0</version>  &lt;!&ndash; use latest; 3.11 has Java 25 issues &ndash;&gt;-->
+    <!--					<configuration>-->
+    <!--						<release>${java.version}</release>  &lt;!&ndash; replaces source+target &ndash;&gt;-->
+    <!--						<annotationProcessorPaths>-->
+    <!--							<path>-->
+    <!--								<groupId>org.projectlombok</groupId>-->
+    <!--								<artifactId>lombok</artifactId>-->
+    <!--								<version>${lombok.version}</version>-->
+    <!--							</path>-->
+    <!--						</annotationProcessorPaths>-->
+    <!--					</configuration>-->
+    <!--				</plugin>-->
+    <!--			</plugins>-->
+    <!--		</pluginManagement>-->
+    <!--	</build>-->
+
+</project>
